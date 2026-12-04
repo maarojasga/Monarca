@@ -22,9 +22,9 @@ window.MONARCA = {
      - foto: ruta a la imagen (ej. "img/productos/ramo-rosas.jpg").
              Si se deja vacío se muestra una ilustración. */
   productos: [
+    { id: "ramo-mixto",     nombre: "Ramo primavera",             categoria: "ramos",      precio: 75000,  descripcion: "Girasoles, gerberas rosadas y margaritas en papel rosado.", foto: "img/productos/ramo-primavera.webp" },
     { id: "ramo-rosas-12",  nombre: "Ramo de 12 rosas",          categoria: "ramos",      precio: 85000,  descripcion: "Rosas rojas frescas con follaje y papel coreano.", foto: "" },
     { id: "ramo-girasoles", nombre: "Ramo de girasoles",          categoria: "ramos",      precio: 70000,  descripcion: "Girasoles radiantes para alegrar el día.", foto: "" },
-    { id: "ramo-mixto",     nombre: "Ramo primavera",             categoria: "ramos",      precio: 75000,  descripcion: "Mezcla de flores de temporada en tonos pastel.", foto: "" },
     { id: "arreglo-caja",   nombre: "Caja de rosas",              categoria: "arreglos",   precio: 110000, descripcion: "Rosas en caja negra con detalles dorados.", foto: "" },
     { id: "arreglo-base",   nombre: "Arreglo en base",            categoria: "arreglos",   precio: 95000,  descripcion: "Arreglo floral en base de cerámica, ideal para mesa.", foto: "" },
     { id: "joya-collar",    nombre: "Collar con dije",            categoria: "joyeria",    precio: 65000,  descripcion: "Collar delicado con dije, en estuche de regalo.", foto: "" },
