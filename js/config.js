@@ -17,7 +17,7 @@ window.MONARCA = {
   mapa: "Monarca Chocolatería & Floristería, Bogotá",
 
   /* Catálogo
-     - categoria: ramos | arreglos | chocolates | combos | peluches
+     - categoria: ramos | arreglos | joyeria | chocolates | combos | peluches
      - precio: en pesos (número). Pon null para "Precio a consultar".
      - foto: ruta a la imagen (ej. "img/productos/ramo-rosas.jpg").
              Si se deja vacío se muestra una ilustración. */
@@ -27,6 +27,10 @@ window.MONARCA = {
     { id: "ramo-mixto",     nombre: "Ramo primavera",             categoria: "ramos",      precio: 75000,  descripcion: "Mezcla de flores de temporada en tonos pastel.", foto: "" },
     { id: "arreglo-caja",   nombre: "Caja de rosas",              categoria: "arreglos",   precio: 110000, descripcion: "Rosas en caja negra con detalles dorados.", foto: "" },
     { id: "arreglo-base",   nombre: "Arreglo en base",            categoria: "arreglos",   precio: 95000,  descripcion: "Arreglo floral en base de cerámica, ideal para mesa.", foto: "" },
+    { id: "joya-collar",    nombre: "Collar con dije",            categoria: "joyeria",    precio: 65000,  descripcion: "Collar delicado con dije, en estuche de regalo.", foto: "" },
+    { id: "joya-aretes",    nombre: "Aretes",                     categoria: "joyeria",    precio: 45000,  descripcion: "Aretes elegantes para el día a día o una ocasión especial.", foto: "" },
+    { id: "joya-pulsera",   nombre: "Pulsera",                    categoria: "joyeria",    precio: 50000,  descripcion: "Pulsera fina con detalles, lista para regalar.", foto: "" },
+    { id: "combo-joya",     nombre: "Rosas + joya",               categoria: "combos",     precio: 140000, descripcion: "Caja de rosas con una pieza de joyería a tu elección.", foto: "" },
     { id: "choco-caja-12",  nombre: "Caja de 12 bombones",        categoria: "chocolates", precio: 45000,  descripcion: "Bombones artesanales con rellenos surtidos.", foto: "" },
     { id: "choco-fresas",   nombre: "Fresas con chocolate",       categoria: "chocolates", precio: 38000,  descripcion: "Fresas frescas bañadas en chocolate (12 und).", foto: "" },
     { id: "combo-amor",     nombre: "Combo Monarca",              categoria: "combos",     precio: 150000, descripcion: "Rosas + caja de bombones + globo + tarjeta.", foto: "" },

@@ -167,6 +167,7 @@ button { font: inherit; cursor: pointer; }
 .card__media img { width: 100%; height: 100%; object-fit: cover; }
 .card__media--ramos { background: linear-gradient(135deg, #fbe3ea, #f2c6d3); }
 .card__media--arreglos { background: linear-gradient(135deg, var(--lavender-2), #cfd7ee); }
+.card__media--joyeria { background: radial-gradient(circle at 50% 40%, #2a2a2a, #121212); }
 .card__media--chocolates { background: linear-gradient(135deg, #6b4a37, #3a2519); }
 .card__media--combos { background: linear-gradient(135deg, #1f1d1b, #3b3226); }
 .card__media--peluches { background: linear-gradient(135deg, #fdf0e1, #f3d9bd); }

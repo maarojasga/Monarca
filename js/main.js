@@ -24,6 +24,9 @@
     arreglos: `<svg class="illus" viewBox="0 0 100 120"><rect x="22" y="70" width="56" height="42" rx="4" fill="#141414"/><path d="M22 82h56" stroke="#c9a24f" stroke-width="3"/>
       <g fill="#f2b6c6"><circle cx="34" cy="60" r="11"/><circle cx="66" cy="60" r="11"/></g><g fill="#c0506a"><circle cx="50" cy="52" r="13"/><circle cx="50" cy="70" r="9"/></g>
       <g fill="#fff"><circle cx="24" cy="46" r="6"/><circle cx="76" cy="46" r="6"/><circle cx="50" cy="32" r="6"/></g></svg>`,
+    joyeria: `<svg class="illus" viewBox="0 0 100 100"><path d="M18 14q32 52 64 0" fill="none" stroke="#c9a24f" stroke-width="2.5"/>
+      <path d="M50 48 38 62l12 22 12-22Z" fill="#e48aa0" stroke="#c9a24f" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 62h24M50 48v36" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+      <circle cx="50" cy="45" r="3.5" fill="#e3c98a"/><g fill="#fff"><circle cx="22" cy="78" r="2"/><circle cx="80" cy="70" r="2.5"/><circle cx="74" cy="86" r="1.5"/></g></svg>`,
     chocolates: `<svg class="illus" viewBox="0 0 100 100"><rect x="12" y="22" width="76" height="60" rx="8" fill="#141414" stroke="#c9a24f" stroke-width="3"/>
       <g fill="#7b4b2e" stroke="#c9a24f" stroke-width="1.5"><circle cx="32" cy="40" r="9"/><circle cx="50" cy="40" r="9"/><circle cx="68" cy="40" r="9"/><circle cx="32" cy="64" r="9"/><circle cx="50" cy="64" r="9"/><circle cx="68" cy="64" r="9"/></g>
       <g fill="none" stroke="#e3c98a" stroke-width="1.5"><path d="M27 40q5-4 10 0M45 64q5-4 10 0M63 40q5-4 10 0"/></g></svg>`,
@@ -36,7 +39,7 @@
       <path d="M44 64l6 4 6-4-6 8Z" fill="#c0506a"/></svg>`
   };
 
-  const catLabel = { ramos: "Ramo", arreglos: "Arreglo", chocolates: "Chocolates", combos: "Combo", peluches: "Peluche" };
+  const catLabel = { ramos: "Ramo", arreglos: "Arreglo", joyeria: "Joyería", chocolates: "Chocolates", combos: "Combo", peluches: "Peluche" };
 
   /* ---------- WhatsApp ---------- */
   const waLink = (text) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
