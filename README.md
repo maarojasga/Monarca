@@ -1,4 +1,4 @@
-# Monarca · Chocolatería & Floristería
+# Monarca · Flores & Detalles
 
 Sitio web estático (HTML, CSS y JavaScript, sin dependencias).
 
