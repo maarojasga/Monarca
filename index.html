@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monarca · Chocolatería &amp; Floristería</title>
+  <meta name="description" content="Monarca Chocolatería & Floristería: ramos, arreglos florales, chocolates artesanales, peluches y detalles sorpresa. Pide por WhatsApp.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="header" id="inicio-header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Monarca, ir al inicio">
+        <span class="logo__name">MONARCA</span>
+        <span class="logo__tag">Chocolatería &amp; Floristería</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#ocasiones">Ocasiones</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#visitanos">Visítanos</a>
+        <button class="cart-btn" type="button" aria-label="Ver pedido">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span>Mi pedido</span>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Portada ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__butterflies" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow">Flores · Chocolates · Detalles</p>
+        <h1 class="hero__title">Detalles que <em>vuelan</em> directo al corazón</h1>
+        <p class="hero__text">
+          En Monarca creamos ramos, arreglos florales y cajas de chocolates
+          hechos a mano para que cada sorpresa sea inolvidable.
+        </p>
+        <div class="hero__actions">
+          <a href="#catalogo" class="btn btn--gold">Ver catálogo</a>
+          <a href="#" class="btn btn--ghost" data-whatsapp="Hola Monarca 🦋, quiero hacer un pedido personalizado.">Pedido personalizado</a>
+        </div>
+        <ul class="hero__perks">
+          <li><strong>Hecho a mano</strong><span>con flores frescas</span></li>
+          <li><strong>Domicilios</strong><span>el mismo día</span></li>
+          <li><strong>Mensaje</strong><span>en tarjeta incluido</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Catálogo ===== -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow eyebrow--dark">Nuestro catálogo</p>
+          <h2 class="section__title">Elige tu detalle</h2>
+          <p class="section__text">Agrega lo que te guste a tu pedido y envíanoslo por WhatsApp. Te confirmamos disponibilidad y entrega.</p>
+        </header>
+
+        <div class="filters" role="tablist" aria-label="Filtrar productos">
+          <button class="chip is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="chip" data-filter="ramos" role="tab" aria-selected="false">Ramos</button>
+          <button class="chip" data-filter="arreglos" role="tab" aria-selected="false">Arreglos</button>
+          <button class="chip" data-filter="chocolates" role="tab" aria-selected="false">Chocolates</button>
+          <button class="chip" data-filter="combos" role="tab" aria-selected="false">Combos</button>
+          <button class="chip" data-filter="peluches" role="tab" aria-selected="false">Peluches</button>
+        </div>
+
+        <div class="grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===== Ocasiones ===== -->
+    <section class="section section--lavender" id="ocasiones">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow eyebrow--dark">Para cada momento</p>
+          <h2 class="section__title">Ocasiones especiales</h2>
+        </header>
+        <div class="occasions">
+          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, busco un detalle de cumpleaños.">
+            <span class="occasion__icon">🎂</span><h3>Cumpleaños</h3><p>Flores, globos y chocolates para celebrar.</p>
+          </a>
+          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, busco un detalle de amor y amistad / aniversario.">
+            <span class="occasion__icon">💐</span><h3>Amor y aniversarios</h3><p>Rosas y cajas que lo dicen todo.</p>
+          </a>
+          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, busco un detalle para grado o logro.">
+            <span class="occasion__icon">🎓</span><h3>Grados y logros</h3><p>Celebra cada meta alcanzada.</p>
+          </a>
+          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, quiero enviar un detalle de agradecimiento / pronta recuperación.">
+            <span class="occasion__icon">🤍</span><h3>Gracias y recuperación</h3><p>Un abrazo en forma de flores.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Nosotros ===== -->
+    <section class="section" id="nosotros">
+      <div class="container about">
+        <div class="about__art" aria-hidden="true">
+          <div class="about__frame">
+            <span class="about__mono">M</span>
+            <span class="about__line">Chocolatería &amp; Floristería</span>
+          </div>
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow eyebrow--dark">Nuestra historia</p>
+          <h2 class="section__title">Como la mariposa monarca, cada detalle hace un viaje especial</h2>
+          <p>
+            Monarca nació de la idea de unir dos cosas que alegran cualquier día:
+            las flores y el chocolate. En nuestro local preparamos cada arreglo con
+            dedicación, escogiendo flores frescas y combinándolas con chocolates,
+            peluches y globos para crear sorpresas únicas.
+          </p>
+          <p>
+            Ya sea que pases por la tienda o nos escribas por WhatsApp, te ayudamos
+            a encontrar el detalle perfecto para esa persona especial.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Visítanos ===== -->
+    <section class="section section--dark" id="visitanos">
+      <div class="container visit">
+        <div>
+          <p class="eyebrow">Te esperamos</p>
+          <h2 class="section__title">Visítanos</h2>
+          <dl class="visit__list">
+            <div><dt>Dirección</dt><dd data-info="direccion"></dd></div>
+            <div><dt>Horario</dt><dd data-info="horario"></dd></div>
+            <div><dt>WhatsApp</dt><dd data-info="telefono"></dd></div>
+            <div><dt>Instagram</dt><dd><a href="#" data-info="instagram" target="_blank" rel="noopener"></a></dd></div>
+          </dl>
+          <a href="#" class="btn btn--gold" data-whatsapp="Hola Monarca 🦋, quisiera más información.">Escríbenos por WhatsApp</a>
+        </div>
+        <div class="visit__map">
+          <iframe title="Mapa de ubicación de Monarca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-map></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo__name logo__name--small">MONARCA</span>
+      <p>© <span data-year></span> Monarca Chocolatería &amp; Floristería</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="#" class="wa-float" aria-label="Escríbenos por WhatsApp" data-whatsapp="Hola Monarca 🦋">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.7-.4Z"/></svg>
+  </a>
+
+  <!-- Panel del pedido -->
+  <div class="drawer-backdrop" data-close-drawer hidden></div>
+  <aside class="drawer" aria-label="Tu pedido" aria-hidden="true">
+    <div class="drawer__head">
+      <h2>Tu pedido</h2>
+      <button class="drawer__close" data-close-drawer aria-label="Cerrar">×</button>
+    </div>
+    <ul class="drawer__items" id="cart-items"></ul>
+    <p class="drawer__empty" id="cart-empty">Aún no has agregado productos 🦋</p>
+    <div class="drawer__foot">
+      <label class="field">
+        <span>Mensaje para la tarjeta (opcional)</span>
+        <textarea id="cart-note" rows="2" placeholder="Ej: ¡Feliz cumpleaños, mamá!"></textarea>
+      </label>
+      <div class="drawer__total"><span>Total estimado</span><strong id="cart-total">$0</strong></div>
+      <button class="btn btn--gold btn--block" id="cart-send">Enviar pedido por WhatsApp</button>
+      <p class="drawer__hint">El costo del domicilio se confirma por WhatsApp.</p>
+    </div>
+  </aside>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
