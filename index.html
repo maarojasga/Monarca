@@ -14,56 +14,85 @@
 </head>
 <body>
 
-  <!-- ===== Encabezado ===== -->
-  <header class="header" id="inicio-header">
-    <div class="container header__inner">
+  <!-- ===== Encabezado (barra flotante) ===== -->
+  <header class="header">
+    <div class="header__pill">
       <a href="#inicio" class="logo" aria-label="Monarca, ir al inicio">
         <span class="logo__name">MONARCA</span>
         <span class="logo__tag">Flores &amp; Detalles</span>
       </a>
-
-      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
 
       <nav class="nav" id="nav">
         <a href="#catalogo">Catálogo</a>
         <a href="#ocasiones">Ocasiones</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#visitanos">Visítanos</a>
-        <button class="cart-btn" type="button" aria-label="Ver pedido">
+        <a href="#" class="nav__wa" data-whatsapp="Hola Monarca 🦋">Escríbenos por WhatsApp</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-btn" type="button" aria-label="Ver mi pedido">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-          <span>Mi pedido</span>
           <span class="cart-btn__count" data-cart-count>0</span>
         </button>
-      </nav>
+        <a href="#" class="wa-pill" data-whatsapp="Hola Monarca 🦋">
+          <span>Escríbenos</span>
+          <span class="wa-pill__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></span>
+        </a>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.7-.4Z"/></symbol>
+  </svg>
+
   <main>
-    <!-- ===== Portada ===== -->
+    <!-- ===== Portada: jardín de noche ===== -->
     <section class="hero" id="inicio">
-      <div class="hero__butterflies" aria-hidden="true"></div>
-      <div class="container hero__inner">
+      <div class="scene" aria-hidden="true">
+        <div class="scene__rays"></div>
+        <div class="scene__bokeh"></div>
+        <svg class="scene__meadow scene__meadow--back" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="scene__fireflies"></div>
+        <svg class="scene__meadow scene__meadow--front" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="scene__butterflies"></div>
+        <div class="scene__vignette"></div>
+      </div>
+
+      <div class="hero__inner">
         <p class="eyebrow">Flores · Joyería · Detalles</p>
-        <h1 class="hero__title">Detalles que <em>vuelan</em> directo al corazón</h1>
+        <h1 class="hero__title">
+          <span class="hero__shine">Detalles que vuelan</span>
+          <span class="hero__soft">directo al corazón</span>
+        </h1>
         <p class="hero__text">
-          En Monarca creamos ramos y arreglos florales hechos a mano, y los
-          acompañamos con joyería y detalles sorpresa para que cada momento sea inolvidable.
+          Ramos y arreglos hechos a mano, acompañados de joyería y pequeñas
+          sorpresas, para que cada momento se quede contigo.
         </p>
-        <div class="hero__actions">
-          <a href="#catalogo" class="btn btn--gold">Ver catálogo</a>
-          <a href="#" class="btn btn--ghost" data-whatsapp="Hola Monarca 🦋, quiero hacer un pedido personalizado.">Pedido personalizado</a>
+
+        <div class="hero__brand">
+          <span class="hero__brand-name">Monarca</span>
+          <span class="hero__brand-tag">Flores &amp; Detalles</span>
         </div>
-        <ul class="hero__perks">
-          <li><strong>Hecho a mano</strong><span>con flores frescas</span></li>
-          <li><strong>Domicilios</strong><span>el mismo día</span></li>
-          <li><strong>Mensaje</strong><span>en tarjeta incluido</span></li>
+
+        <div class="hero__actions">
+          <a href="#" class="cta-pill" data-whatsapp="Hola Monarca 🦋, quiero hacer un pedido.">
+            <span>Haz tu pedido</span>
+            <span class="cta-pill__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></span>
+          </a>
+          <a href="#catalogo" class="link-soft">Ver catálogo</a>
+        </div>
+
+        <ul class="hero__strip">
+          <li>Ramos</li><li>Arreglos</li><li>Joyería</li><li>Chocolates</li><li>Peluches</li>
         </ul>
       </div>
-      <figure class="hero__photo">
-        <img src="img/productos/ramo-primavera.webp" alt="Ramo de girasoles, gerberas rosadas y margaritas envuelto en papel rosado">
-      </figure>
+
+      <a href="#catalogo" class="scroll-cue" aria-label="Bajar al catálogo"><span></span></a>
     </section>
 
     <!-- ===== Catálogo ===== -->

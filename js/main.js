@@ -64,23 +64,115 @@
   if (map) map.src = "https://www.google.com/maps?q=" + encodeURIComponent(cfg.mapa) + "&output=embed";
   $("[data-year]").textContent = new Date().getFullYear();
 
-  /* ---------- Mariposas de la portada ---------- */
-  const bfWrap = $(".hero__butterflies");
-  const bfs = [
-    { top: "14%", left: "72%", s: 54, d: 8, r: -14, o: .95 },
-    { top: "30%", left: "86%", s: 36, d: 6, r: 10, o: .8, delay: -2 },
-    { top: "58%", left: "78%", s: 44, d: 9, r: -6, o: .85, delay: -4, rose: true },
-    { top: "74%", left: "92%", s: 28, d: 7, r: 18, o: .7, delay: -1 },
-    { top: "8%",  left: "92%", s: 24, d: 6.5, r: -20, o: .6, delay: -3, rose: true },
-    { top: "44%", left: "64%", s: 22, d: 7.5, r: 8, o: .5, delay: -5 }
-  ];
-  bfs.forEach((b) => {
-    const el = document.createElement("span");
-    el.className = "butterfly";
-    el.style.cssText = `top:${b.top};left:${b.left};--s:${b.s}px;--d:${b.d}s;--r:${b.r}deg;--o:${b.o};--delay:${b.delay || 0}s`;
-    el.innerHTML = b.rose ? butterflySVG("#e48aa0", "#c0506a") : butterflySVG();
-    bfWrap.appendChild(el);
+  /* ---------- Portada: jardín de noche ---------- */
+  const rng = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const small = () => window.innerWidth < 700;
+
+  // Luces desenfocadas
+  (function bokeh() {
+    const wrap = $(".scene__bokeh"); const r = rng(7);
+    const colors = ["rgba(240,170,200,.9)", "rgba(190,160,235,.9)", "rgba(243,226,182,.9)", "rgba(228,138,160,.9)"];
+    let html = "";
+    for (let i = 0; i < 12; i++) {
+      const s = 60 + r() * 220;
+      html += `<span class="bokeh" style="width:${s}px;height:${s}px;left:${r() * 100}%;top:${r() * 85}%;--c:${colors[i % 4]};--b:${18 + r() * 30}px;--o:${.12 + r() * .22};--d:${10 + r() * 12}s;--x:${(r() - .5) * 80}px;--y:${(r() - .5) * 60}px"></span>`;
+    }
+    wrap.innerHTML = html;
+  })();
+
+  // Luciérnagas
+  (function fireflies() {
+    const wrap = $(".scene__fireflies"); const r = rng(21); const n = small() ? 26 : 48;
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      html += `<span class="firefly" style="left:${r() * 100}%;top:${20 + r() * 75}%;--s:${2 + r() * 2.5}px;--t:${2 + r() * 3}s;--d:${7 + r() * 9}s;--delay:${-r() * 6}s;--x:${(r() - .5) * 90}px;--y:${-20 - r() * 60}px"></span>`;
+    }
+    wrap.innerHTML = html;
+  })();
+
+  // Pradera de flores (se dibuja al tamaño real de la pantalla)
+  function meadow(svg, front) {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const r = rng(front ? 3 : 11);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const id = front ? "f" : "b";
+    let out = `<defs>
+      <radialGradient id="${id}rose"><stop offset="0" stop-color="${front ? "#ffd3e2" : "#8a4d78"}"/><stop offset="1" stop-color="${front ? "#c2588a" : "#4b2547"}"/></radialGradient>
+      <radialGradient id="${id}lila"><stop offset="0" stop-color="${front ? "#e6dbff" : "#6f5b95"}"/><stop offset="1" stop-color="${front ? "#8c6bc0" : "#382a52"}"/></radialGradient>
+      <linearGradient id="${id}stem" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${front ? "#14201a" : "#1a1420"}"/><stop offset="1" stop-color="${front ? "#4f7a58" : "#3a3346"}"/></linearGradient>
+    </defs>`;
+    const stem = `url(#${id}stem)`;
+    const edgeOf = (x) => Math.abs(x - W / 2) / (W / 2);
+    const tall = (x) => H * (0.18 + 0.78 * Math.pow(edgeOf(x), 1.6));
+
+    // hierba
+    for (let x = -10; x < W + 10; x += front ? 7 : 9) {
+      const h = (20 + r() * 50) * (0.6 + edgeOf(x));
+      const bend = (r() - .5) * 40;
+      out += `<path d="M${x} ${H} Q${x + bend * .3} ${H - h * .6} ${x + bend} ${H - h}" stroke="${stem}" stroke-width="${1 + r() * 1.5}" fill="none" stroke-linecap="round"/>`;
+    }
+    // flores
+    const n = Math.round(W / (front ? 34 : 26));
+    for (let i = 0; i < n; i++) {
+      const x = r() * W; const h = tall(x) * (0.55 + r() * 0.45);
+      const tx = x + (r() - .5) * 40, ty = H - h;
+      out += `<path d="M${x} ${H} Q${x + (tx - x) * .2} ${H - h * .5} ${tx} ${ty}" stroke="${stem}" stroke-width="${front ? 1.8 : 1.4}" fill="none"/>`;
+      if (r() > .5) out += `<path d="M${(x + tx) / 2} ${H - h * .45} q${14 + r() * 10} ${-10 - r() * 8} ${26 + r() * 10} -4" stroke="${stem}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>`;
+      const s = (front ? 9 : 7) + r() * (front ? 9 : 6) * (0.5 + edgeOf(x));
+      const kind = r();
+      const fill = r() > .35 ? `url(#${id}rose)` : `url(#${id}lila)`;
+      if (kind < .45) {
+        let spikes = "";
+        for (let k = 0; k < 14; k++) {
+          const a = Math.PI * (k / 13) + Math.PI;
+          spikes += `<line x1="${tx}" y1="${ty}" x2="${tx + Math.cos(a) * s * 1.5}" y2="${ty + Math.sin(a) * s * 1.5}"/>`;
+        }
+        out += `<g stroke="${front ? "#e9a2c2" : "#6d3b62"}" stroke-width="1.2" stroke-linecap="round" opacity=".9">${spikes}</g><circle cx="${tx}" cy="${ty}" r="${s * .8}" fill="${fill}"/>`;
+      } else if (kind < .8) {
+        let petals = "";
+        const p = 6 + Math.floor(r() * 3), rot = r() * 60;
+        for (let k = 0; k < p; k++) petals += `<ellipse cx="${tx}" cy="${ty - s * .7}" rx="${s * .42}" ry="${s * .78}" transform="rotate(${rot + k * 360 / p} ${tx} ${ty})"/>`;
+        out += `<g fill="${fill}">${petals}</g><circle cx="${tx}" cy="${ty}" r="${s * .3}" fill="${front ? "#f3d58f" : "#6e5a3a"}"/>`;
+      } else {
+        out += `<ellipse cx="${tx}" cy="${ty}" rx="${s * .45}" ry="${s * .8}" fill="${fill}" transform="rotate(${(r() - .5) * 30} ${tx} ${ty})"/>`;
+      }
+    }
+    svg.innerHTML = out;
+  }
+  const meadows = [[$(".scene__meadow--back"), false], [$(".scene__meadow--front"), true]];
+  let lastW = 0;
+  const meadowObs = new ResizeObserver(() => {
+    if (Math.abs(window.innerWidth - lastW) < 30) return;
+    lastW = window.innerWidth;
+    meadows.forEach(([svg, f]) => meadow(svg, f));
   });
+  meadowObs.observe($(".hero"));
+
+  // Mariposas
+  (function butterflies() {
+    const wrap = $(".scene__butterflies");
+    const list = [
+      { path: "fly-a", s: 34, d: 22, delay: -4, o: .95, rose: true },
+      { path: "fly-b", s: 26, d: 28, delay: -15, o: .8 },
+      { path: "fly-a", s: 20, d: 30, delay: -20, o: .6 },
+      { path: "hover-a", s: 40, d: 9, x0: "8vw", y0: "30vh", o: .9, rose: true },
+      { path: "hover-a", s: 30, d: 11, delay: -3, x0: "84vw", y0: "58vh", o: .85 },
+      { path: "hover-a", s: 22, d: 8, delay: -5, x0: "90vw", y0: "18vh", o: .7, rose: true }
+    ];
+    wrap.innerHTML = list.map((b) => `<span class="butterfly" style="--path:${b.path};--s:${small() ? b.s * .75 : b.s}px;--d:${b.d}s;--delay:${b.delay || 0}s;--o:${b.o};--x0:${b.x0 || 0};--y0:${b.y0 || 0}">${b.rose ? butterflySVG("#f3b4c8", "#c0506a") : butterflySVG("#f3e2b6", "#c9a24f")}</span>`).join("");
+  })();
+
+  // Barra flotante más sólida al bajar
+  const header = $(".header");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   /* ---------- Catálogo ---------- */
   const grid = $("#product-grid");
@@ -221,6 +313,7 @@
     navToggle.setAttribute("aria-expanded", String(open));
   });
   $$("#nav a").forEach((a) => a.addEventListener("click", closeNav));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".header")) closeNav(); });
 
   renderProducts();
   renderCart();
