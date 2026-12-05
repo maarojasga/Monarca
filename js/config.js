@@ -9,12 +9,12 @@ window.MONARCA = {
   whatsapp: "573000000000",
 
   telefono: "+57 300 000 0000",          // ⚠️ REEMPLAZAR
-  direccion: "Carrera 182 # ... (actualizar), Bogotá", // ⚠️ REEMPLAZAR
+  direccion: "Cra. 16 # 182B-12, Usaquén, Bogotá",
   horario: "Lunes a sábado 9:00 a.m. – 7:00 p.m. · Domingos y festivos 10:00 a.m. – 4:00 p.m.", // ⚠️ REEMPLAZAR
-  instagram: "monarca.floristeria",       // ⚠️ REEMPLAZAR (usuario sin @)
+  instagram: "monarca_flores_y_detalles",  // usuario sin @
 
   // Texto que se busca en Google Maps para el mapa embebido
-  mapa: "Monarca Chocolatería & Floristería, Bogotá", // nombre con el que aparece hoy en Google Maps; ⚠️ mejor poner la dirección exacta
+  mapa: "Carrera 16 # 182B-12, Usaquén, Bogotá, Colombia",
 
   /* Catálogo
      - categoria: ramos | arreglos | joyeria | chocolates | combos | peluches
