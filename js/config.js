@@ -10,7 +10,7 @@ window.MONARCA = {
 
   telefono: "+57 300 000 0000",          // ⚠️ REEMPLAZAR
   direccion: "Cra. 16 # 182B-12, Usaquén, Bogotá",
-  horario: "Lunes a sábado 9:00 a.m. – 7:00 p.m. · Domingos y festivos 10:00 a.m. – 4:00 p.m.", // ⚠️ REEMPLAZAR
+  horario: "Martes a domingo · 9:00 a.m. – 8:00 p.m.",
   instagram: "monarca_flores_y_detalles",  // usuario sin @
 
   // Texto que se busca en Google Maps para el mapa embebido
