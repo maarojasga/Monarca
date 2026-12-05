@@ -414,3 +414,6 @@ button { font: inherit; cursor: pointer; }
   .scene__meadow { height: 30%; }
   .scene__meadow--back { height: 38%; }
 }
+
+/* Tienda en pausa: oculta catálogo y carrito mientras no hay inventario */
+.sin-tienda [data-tienda] { display: none !important; }

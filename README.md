@@ -11,6 +11,9 @@ Todo lo editable está en **`js/config.js`**:
 - `telefono`, `direccion`, `horario`, `instagram`, `mapa`.
 - `productos`: nombre, categoría, precio (`null` = "Precio a consultar"), descripción y `foto`.
 
+**Catálogo y carrito en pausa:** mientras no haya inventario están ocultos. Para mostrarlos,
+quita `class="sin-tienda"` de la etiqueta `<html>` en `index.html`.
+
 Para usar fotos reales, guárdalas en `img/productos/` y pon la ruta en `foto`
 (ej. `"img/productos/ramo-rosas.jpg"`). Sin foto se muestra una ilustración.
 

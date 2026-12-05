@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="es">
+<!-- Quita la clase "sin-tienda" para volver a mostrar el catálogo y el carrito -->
+<html lang="es" class="sin-tienda">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +30,7 @@
       </a>
 
       <nav class="nav" id="nav">
-        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogo" data-tienda>Catálogo</a>
         <a href="#ocasiones">Ocasiones</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#visitanos">Visítanos</a>
@@ -37,7 +38,7 @@
       </nav>
 
       <div class="header__actions">
-        <button class="cart-btn" type="button" aria-label="Ver mi pedido">
+        <button class="cart-btn" type="button" data-tienda aria-label="Ver mi pedido">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span class="cart-btn__count" data-cart-count>0</span>
         </button>
@@ -87,7 +88,7 @@
             <span>Haz tu pedido</span>
             <span class="cta-pill__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></span>
           </a>
-          <a href="#catalogo" class="link-soft">Ver catálogo</a>
+          <a href="#catalogo" class="link-soft" data-tienda>Ver catálogo</a>
         </div>
 
         <ul class="hero__strip">
@@ -95,11 +96,11 @@
         </ul>
       </div>
 
-      <a href="#catalogo" class="scroll-cue" aria-label="Bajar al catálogo"><span></span></a>
+      <a href="#ocasiones" class="scroll-cue" aria-label="Bajar"><span></span></a>
     </section>
 
     <!-- ===== Catálogo ===== -->
-    <section class="section" id="catalogo">
+    <section class="section" id="catalogo" data-tienda>
       <div class="container">
         <header class="section__head">
           <p class="eyebrow eyebrow--dark">Nuestro catálogo</p>
@@ -204,8 +205,8 @@
   </a>
 
   <!-- Panel del pedido -->
-  <div class="drawer-backdrop" data-close-drawer hidden></div>
-  <aside class="drawer" aria-label="Tu pedido" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer data-tienda hidden></div>
+  <aside class="drawer" data-tienda aria-label="Tu pedido" aria-hidden="true">
     <div class="drawer__head">
       <h2>Tu pedido</h2>
       <button class="drawer__close" data-close-drawer aria-label="Cerrar">×</button>
