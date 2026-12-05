@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Monarca - Paso 1 (solo si el dominio NO se compro en Route 53):
+  crea la zona DNS del dominio en Route 53. Copia los 4 servidores de nombres
+  (NameServers) que aparecen en Salidas y ponlos en la pagina donde compraste el dominio.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: monarcafloresydetalles.com
+    Description: Dominio de la tienda (sin www)
+
+Resources:
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    Properties:
+      Name: !Ref DomainName
+      HostedZoneConfig:
+        Comment: Monarca Flores & Detalles
+
+Outputs:
+  HostedZoneId:
+    Description: Usa este valor en el paso 2 (aws-web.yml)
+    Value: !Ref HostedZone
+  NameServers:
+    Description: Pon estos 4 servidores de nombres en el registrador del dominio
+    Value: !Join [", ", !GetAtt HostedZone.NameServers]

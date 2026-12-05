@@ -14,7 +14,7 @@ window.MONARCA = {
   instagram: "monarca.floristeria",       // ⚠️ REEMPLAZAR (usuario sin @)
 
   // Texto que se busca en Google Maps para el mapa embebido
-  mapa: "Monarca Chocolatería & Floristería, Bogotá",
+  mapa: "Monarca Chocolatería & Floristería, Bogotá", // nombre con el que aparece hoy en Google Maps; ⚠️ mejor poner la dirección exacta
 
   /* Catálogo
      - categoria: ramos | arreglos | joyeria | chocolates | combos | peluches
