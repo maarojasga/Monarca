@@ -82,6 +82,8 @@ button { font: inherit; cursor: pointer; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .logo__name--small { font-size: 1.3rem; }
+.logo__img { height: 42px; width: auto; display: block; }
+.footer__logo { height: 34px; width: auto; }
 .logo__tag { font-family: var(--serif-2); font-style: italic; font-size: .72rem; color: #e9cfd8; margin-top: .2rem; letter-spacing: .04em; }
 
 .nav { display: flex; align-items: center; gap: 2rem; }
@@ -194,6 +196,7 @@ button { font: inherit; cursor: pointer; }
 .hero__soft { font-size: clamp(2.3rem, 6vw, 4.8rem); font-style: italic; font-weight: 500; color: #fbf3ee; }
 .hero__text { font-family: var(--serif-2); font-size: clamp(1rem, 1.8vw, 1.15rem); color: #e3d6dc; max-width: 560px; margin: 0 0 2.2rem; }
 
+.hero__logo { width: min(400px, 78vw); height: auto; margin: 0 0 2rem; filter: drop-shadow(0 6px 30px rgba(243, 200, 150, .18)); }
 .hero__brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
 .hero__brand-name { font-family: var(--serif); font-size: 1.9rem; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase;
   background: linear-gradient(180deg, #f3e2b6, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -294,6 +297,7 @@ button { font: inherit; cursor: pointer; }
     linear-gradient(160deg, var(--lavender), #c4cde8);
   display: grid; place-items: center;
 }
+.about__frame img { width: 82%; height: auto; }
 .about__frame {
   width: 100%; height: 100%; border-radius: 16px; background: var(--black);
   border: 1px solid var(--gold); outline: 1px solid rgba(201,162,79,.35); outline-offset: -10px;
