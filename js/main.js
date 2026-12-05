@@ -51,18 +51,71 @@
   });
 
   /* ---------- Datos del negocio ---------- */
+  const igUrl = "https://www.instagram.com/" + cfg.instagram;
   $$("[data-info]").forEach((el) => {
     const key = el.dataset.info;
     if (key === "instagram") {
-      el.textContent = "@" + cfg.instagram;
-      el.href = "https://instagram.com/" + cfg.instagram;
+      // Permite cortar el usuario después del primer guion bajo
+      el.textContent = "";
+      ("@" + cfg.instagram).split(/(?<=^@[^_]*_)/).forEach((part, i) => {
+        if (i) el.appendChild(document.createElement("wbr"));
+        el.appendChild(document.createTextNode(part));
+      });
+      el.href = igUrl;
+    } else if (key === "horario" && el.closest(".tile")) {
+      el.textContent = "";
+      cfg.horario.split(" · ").forEach((part, i) => {
+        if (i) el.appendChild(document.createElement("br"));
+        el.appendChild(document.createTextNode(part));
+      });
+    } else if (key === "instagram-icon") {
+      el.href = igUrl;
     } else {
       el.textContent = cfg[key];
     }
   });
+
+  // Número de WhatsApp: no mostrar el de ejemplo
+  const phoneIsReal = !/^57300000000\d$/.test(cfg.whatsapp);
+  $$("[data-phone]").forEach((el) => { el.textContent = phoneIsReal ? cfg.telefono : "Respondemos por chat"; });
+
+  // Cómo llegar (Google Maps)
+  $$("[data-directions]").forEach((el) => {
+    el.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(cfg.mapa);
+  });
+
+  // Abierto / cerrado según la hora de Bogotá
+  (function openStatus() {
+    const h = cfg.horas; const box = $("[data-status]");
+    if (!h || !box) return;
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Bogota", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+    const now = +parts.hour * 60 + +parts.minute;
+    const toMin = (t) => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+    const fmt = (t) => { const [a, b] = t.split(":").map(Number); const ap = a < 12 ? "a.m." : "p.m."; return `${a % 12 || 12}:${String(b).padStart(2, "0")} ${ap}`; };
+    const names = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const openDay = (d) => h.dias.includes(d);
+    let text, open = false;
+    if (openDay(day) && now >= toMin(h.abre) && now < toMin(h.cierra)) {
+      open = true;
+      const left = toMin(h.cierra) - now;
+      text = left <= 60 ? `Abierto · cierra pronto (${fmt(h.cierra)})` : `Abierto ahora · hasta las ${fmt(h.cierra)}`;
+    } else {
+      let d = day, add = 0;
+      if (openDay(day) && now < toMin(h.abre)) add = 0;
+      else { do { d = (d + 1) % 7; add++; } while (!openDay(d) && add < 7); }
+      const when = add === 0 ? "hoy" : add === 1 ? "mañana" : "el " + names[d];
+      text = `Cerrado · abrimos ${when} a las ${fmt(h.abre)}`;
+    }
+    box.classList.toggle("is-open", open);
+    $("[data-status-text]", box).textContent = text;
+    box.hidden = false;
+  })();
   const map = $("[data-map]");
   if (map) map.src = "https://www.google.com/maps?q=" + encodeURIComponent(cfg.mapa) + "&output=embed";
-  $("[data-year]").textContent = new Date().getFullYear();
+  $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Portada: jardín de noche ---------- */
   const rng = (seed) => () => {

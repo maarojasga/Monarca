@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 
@@ -54,6 +54,15 @@
   </header>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-butterfly" viewBox="0 0 120 92"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M58 41C50 21 31 6 13 8 4 9 3 19 8 27c5 9 19 16 48 17"/><path d="M62 41c8-20 27-35 45-33 9 1 10 11 5 19-5 9-19 16-48 17"/><path d="M57 47c-17 0-32 6-34 18-1 10 8 16 17 12 10-4 16-16 18-27"/><path d="M63 47c17 0 32 6 34 18 1 10-8 16-17 12-10-4-16-16-18-27"/><path d="M56 42C44 31 30 21 16 15M56 43C42 37 27 31 10 25M57 48c-10 6-19 14-24 24M64 42c12-11 26-21 40-27M64 43c14-6 29-12 46-18M63 48c10 6 19 14 24 24"/><path d="M60 36v26"/><path d="M59 37c-2-8-6-14-11-17M61 37c2-8 6-14 11-17"/></g><g fill="currentColor"><circle cx="13" cy="13" r="1.4"/><circle cx="20" cy="9.5" r="1.2"/><circle cx="8" cy="20" r="1.2"/><circle cx="107" cy="13" r="1.4"/><circle cx="100" cy="9.5" r="1.2"/><circle cx="112" cy="20" r="1.2"/><circle cx="28" cy="74" r="1.2"/><circle cx="92" cy="74" r="1.2"/><circle cx="47" cy="20" r="1.6"/><circle cx="48" cy="20" r="1.6"/><circle cx="72" cy="20" r="1.6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.2s-3.2-2-3.2-4.2A1.8 1.8 0 0 1 12 4a1.8 1.8 0 0 1 3.2 1c0 2.2-3.2 4.2-3.2 4.2Z"/><path d="M3 14.5h3.2l3.3-1.2a2 2 0 0 1 1.5 0l3.3 1.4a1.2 1.2 0 0 1-.9 2.2L10.5 16"/><path d="M6.2 19.5h6.3l7-4a1.4 1.4 0 0 0-1.4-2.4l-3.4 1.6"/><path d="M3 13v8"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c-3 0-5.2-2.2-5.2-5.2V3.5l2.6 1.7L12 2.6l2.6 2.6 2.6-1.7v2.3c0 3-2.2 5.2-5.2 5.2Z"/><path d="M12 16.5c-1.6-1.8-3.6-2.2-5.6-1.6 1 2 3.2 2.6 5.6 1.6ZM12 17.5c1.6-1.8 3.6-2.2 5.6-1.6-1 2-3.2 2.6-5.6 1.6Z"/></g></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l4 5.5L12 20 3 9.5 7 4Z"/><path d="M3 9.5h18M9.5 4 8 9.5l4 10.5 4-10.5L14.5 4"/></g></symbol>
     <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.7-.4Z"/></symbol>
   </svg>
 
@@ -181,55 +190,116 @@
     </section>
 
     <!-- ===== Nosotros ===== -->
-    <section class="section" id="nosotros">
+    <section class="section about-sec" id="nosotros">
       <div class="container about">
-        <div class="about__art" aria-hidden="true">
-          <div class="about__frame">
-            <img src="img/logo-monarca.webp" alt="" width="891" height="449" loading="lazy">
+        <figure class="about__art" aria-hidden="true">
+          <div class="arch">
+            <span class="arch__glow"></span>
+            <span class="arch__dots"></span>
+            <svg class="arch__butterfly"><use href="#i-butterfly"/></svg>
+            <p class="arch__quote">Cada detalle,<br><em>un viaje especial</em></p>
+            <svg class="arch__flowers" viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice">
+              <g stroke="#5f7d5c" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M40 120C42 96 36 78 44 62"/><path d="M70 120c-2-22 6-38 2-58"/><path d="M230 120c2-26-4-40 4-60"/><path d="M262 120c-1-18 4-30 0-46"/><path d="M150 120c0-14 2-22-2-34"/></g>
+              <g fill="#e9a3bb"><circle cx="44" cy="58" r="9"/><circle cx="234" cy="56" r="10"/></g>
+              <g fill="#b8a3e3"><circle cx="72" cy="58" r="7"/><circle cx="262" cy="70" r="7"/></g>
+              <g fill="#f3e2b6"><circle cx="44" cy="58" r="3"/><circle cx="234" cy="56" r="3.2"/><circle cx="72" cy="58" r="2.4"/><circle cx="262" cy="70" r="2.4"/><circle cx="148" cy="82" r="5"/></g>
+            </svg>
           </div>
-        </div>
+          <div class="seal">
+            <svg viewBox="0 0 120 120"><defs><path id="seal-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+              <text><textPath href="#seal-path">HECHO A MANO · USAQUÉN · BOGOTÁ ·</textPath></text></svg>
+            <svg class="seal__icon"><use href="#i-butterfly"/></svg>
+          </div>
+        </figure>
+
         <div class="about__copy">
           <p class="eyebrow eyebrow--dark">Nuestra historia</p>
           <h2 class="section__title">Como la mariposa monarca, cada detalle hace un viaje especial</h2>
-          <p>
-            Monarca nació de una idea sencilla: que un detalle puede cambiarle el
-            día a alguien. En nuestro local preparamos cada arreglo con dedicación,
-            escogiendo flores frescas y combinándolas con joyería, chocolates,
-            peluches y globos para crear sorpresas únicas.
+          <p class="about__lead">
+            Monarca nació de una idea sencilla: un detalle puede cambiarle el día a alguien.
+            Por eso armamos cada pedido a mano, combinando flores frescas con joyería,
+            chocolates y pequeñas sorpresas.
           </p>
-          <p>
-            Ya sea que pases por la tienda o nos escribas por WhatsApp, te ayudamos
-            a encontrar el detalle perfecto para esa persona especial.
-          </p>
+          <ul class="pillars">
+            <li><span class="pillars__icon"><svg><use href="#i-hand"/></svg></span><div><h3>Hecho a mano</h3><p>Cada arreglo se arma para ti, nunca en serie.</p></div></li>
+            <li><span class="pillars__icon"><svg><use href="#i-leaf"/></svg></span><div><h3>Flores frescas</h3><p>Escogidas una a una para que duren más.</p></div></li>
+            <li><span class="pillars__icon"><svg><use href="#i-gem"/></svg></span><div><h3>A tu medida</h3><p>Flores, joyas y detalles combinados como lo imaginas.</p></div></li>
+          </ul>
+          <a href="#visitanos" class="text-link">Conoce la tienda en Usaquén <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
 
     <!-- ===== Visítanos ===== -->
-    <section class="section section--dark" id="visitanos">
+    <section class="section visit-sec" id="visitanos">
       <div class="container visit">
-        <div>
+        <div class="visit__info">
           <p class="eyebrow">Te esperamos</p>
           <h2 class="section__title">Visítanos</h2>
-          <dl class="visit__list">
-            <div><dt>Dirección</dt><dd data-info="direccion"></dd></div>
-            <div><dt>Horario</dt><dd data-info="horario"></dd></div>
-            <div><dt>WhatsApp</dt><dd data-info="telefono"></dd></div>
-            <div><dt>Instagram</dt><dd><a href="#" data-info="instagram" target="_blank" rel="noopener"></a></dd></div>
-          </dl>
-          <a href="#" class="btn btn--gold" data-whatsapp="Hola Monarca 🦋, quisiera más información.">Escríbenos por WhatsApp</a>
+          <p class="status" data-status hidden><span class="status__dot"></span><span data-status-text></span></p>
+
+          <ul class="info-tiles">
+            <li class="tile">
+              <span class="tile__icon"><svg><use href="#i-pin"/></svg></span>
+              <div><p class="tile__label">Dirección</p><p class="tile__value" data-info="direccion"></p>
+                <a class="tile__link" href="#" data-directions target="_blank" rel="noopener">Cómo llegar <svg><use href="#i-arrow"/></svg></a></div>
+            </li>
+            <li class="tile">
+              <span class="tile__icon"><svg><use href="#i-clock"/></svg></span>
+              <div><p class="tile__label">Horario</p><p class="tile__value" data-info="horario"></p><p class="tile__note">Lunes cerrado</p></div>
+            </li>
+            <li class="tile">
+              <span class="tile__icon"><svg><use href="#i-chat"/></svg></span>
+              <div><p class="tile__label">WhatsApp</p><p class="tile__value" data-phone></p>
+                <a class="tile__link" href="#" data-whatsapp="Hola Monarca 🦋, quisiera más información.">Abrir chat <svg><use href="#i-arrow"/></svg></a></div>
+            </li>
+            <li class="tile">
+              <span class="tile__icon"><svg><use href="#i-ig"/></svg></span>
+              <div><p class="tile__label">Instagram</p><p class="tile__value"><a href="#" data-info="instagram" target="_blank" rel="noopener"></a></p>
+                <p class="tile__note">Mira nuestros trabajos recientes</p></div>
+            </li>
+          </ul>
+
+          <div class="visit__actions">
+            <a href="#" class="btn btn--gold" data-whatsapp="Hola Monarca 🦋, quisiera más información."><svg class="btn__icon"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+            <a href="#" class="btn btn--ghost" data-directions target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
         </div>
+
         <div class="visit__map">
           <iframe title="Mapa de ubicación de Monarca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-map></iframe>
+          <div class="map-chip"><svg><use href="#i-butterfly"/></svg><div><strong>Monarca</strong><span>Usaquén, Bogotá</span></div></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <img class="footer__logo" src="img/logo-header.webp" alt="Monarca" width="480" height="136" loading="lazy">
-      <p>© <span data-year></span> Monarca · Flores &amp; Detalles</p>
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__divider" aria-hidden="true"><span></span><svg><use href="#i-butterfly"/></svg><span></span></div>
+
+      <div class="footer__brand">
+        <img class="footer__logo" src="img/logo-monarca.webp" alt="Monarca · Flores &amp; Detalles" width="891" height="449" loading="lazy">
+        <p class="footer__tagline">Flores, joyería y detalles hechos a mano en Usaquén, Bogotá.</p>
+        <div class="footer__social">
+          <a href="#" data-info="instagram-icon" target="_blank" rel="noopener" aria-label="Instagram de Monarca"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" data-whatsapp="Hola Monarca 🦋" aria-label="WhatsApp de Monarca"><svg><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Pie de página">
+        <a href="#ocasiones">Ocasiones</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#visitanos">Visítanos</a>
+        <a href="#" data-whatsapp="Hola Monarca 🦋, quiero hacer un pedido.">Haz tu pedido</a>
+      </nav>
+
+      <div class="footer__bottom">
+        <p>© <span data-year></span> Monarca · Flores &amp; Detalles</p>
+        <p class="footer__addr" data-info="direccion"></p>
+        <a href="#inicio" class="footer__top">Volver arriba <svg><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </footer>
 
@@ -260,7 +330,7 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=4"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
