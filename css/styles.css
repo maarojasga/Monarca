@@ -66,7 +66,7 @@ button { font: inherit; cursor: pointer; }
 /* ---------- Encabezado: barra flotante ---------- */
 .header { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; pointer-events: none; }
 .header__pill {
-  pointer-events: auto; width: min(1160px, 100% - 24px); margin-inline: auto; height: 64px;
+  pointer-events: auto; width: min(1160px, 100% - 24px); margin-inline: auto; height: 68px;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 0 .6rem 0 1.4rem; border-radius: 999px;
   background: rgba(22, 14, 24, .38); border: 1px solid rgba(227, 201, 138, .22);
@@ -82,7 +82,12 @@ button { font: inherit; cursor: pointer; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .logo__name--small { font-size: 1.3rem; }
-.logo__img { height: 42px; width: auto; display: block; }
+/* Las letras están en la parte baja de la imagen (arriba va la mariposa):
+   se sube un poco para que MONARCA quede centrado y la mariposa salga del marco */
+.logo { position: relative; padding: 0 .4rem; }
+.logo__img { height: 50px; width: auto; display: block; transform: translateY(-11px);
+  filter: drop-shadow(0 2px 10px rgba(240, 200, 120, .22)); transition: filter .3s; }
+.logo:hover .logo__img { filter: drop-shadow(0 2px 14px rgba(240, 200, 120, .45)); }
 .footer__logo { height: 34px; width: auto; }
 .logo__tag { font-family: var(--serif-2); font-style: italic; font-size: .72rem; color: #e9cfd8; margin-top: .2rem; letter-spacing: .04em; }
 
@@ -375,7 +380,8 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
   .wa-pill { display: none; }
-  .header__pill { padding-left: 1.1rem; }
+  .header__pill { padding-left: .9rem; height: 60px; }
+  .logo__img { height: 42px; transform: translateY(-9px); }
   .nav {
     position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
     background: rgba(18, 12, 20, .96); border: 1px solid rgba(227,201,138,.22); border-radius: 24px; padding: .5rem 1.4rem 1.2rem;
