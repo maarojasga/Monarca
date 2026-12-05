@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
@@ -128,21 +128,55 @@
         <header class="section__head">
           <p class="eyebrow eyebrow--dark">Para cada momento</p>
           <h2 class="section__title">Ocasiones especiales</h2>
+          <p class="section__text">Cuéntanos qué celebras y armamos contigo el detalle perfecto.</p>
         </header>
-        <div class="occasions">
-          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, busco un detalle de cumpleaños.">
-            <span class="occasion__icon">🎂</span><h3>Cumpleaños</h3><p>Flores, globos y chocolates para celebrar.</p>
-          </a>
-          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, busco un detalle de amor y amistad / aniversario.">
-            <span class="occasion__icon">💐</span><h3>Amor y aniversarios</h3><p>Rosas, joyas y cajas que lo dicen todo.</p>
-          </a>
-          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, busco un detalle para grado o logro.">
-            <span class="occasion__icon">🎓</span><h3>Grados y logros</h3><p>Celebra cada meta alcanzada.</p>
-          </a>
-          <a href="#" class="occasion" data-whatsapp="Hola Monarca 🦋, quiero enviar un detalle de agradecimiento / pronta recuperación.">
-            <span class="occasion__icon">🤍</span><h3>Gracias y recuperación</h3><p>Un abrazo en forma de flores.</p>
-          </a>
-        </div>
+        <ul class="occasions">
+          <li>
+            <a href="#" class="occasion occasion--blush" data-whatsapp="Hola Monarca 🦋, busco un detalle de cumpleaños.">
+              <span class="occasion__top">
+                <span class="occasion__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16.5c1.2.9 2.3.9 3.5 0s2.3-.9 3.5 0 2.3.9 3.5 0 2.3-.9 3.5 0"/><path d="M9 12V9.5M12 12V9.5M15 12V9.5"/><path d="M9 7.2c.7-.5.7-1.3 0-2.2-.7.9-.7 1.7 0 2.2ZM12 7.2c.7-.5.7-1.3 0-2.2-.7.9-.7 1.7 0 2.2ZM15 7.2c.7-.5.7-1.3 0-2.2-.7.9-.7 1.7 0 2.2Z"/></svg></span>
+                <span class="occasion__num" aria-hidden="true">01</span>
+              </span>
+              <h3 class="occasion__title">Cumpleaños</h3>
+              <p class="occasion__text">Flores, globos y chocolates para celebrar un año más.</p>
+              <span class="occasion__cta">Pedir por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="occasion occasion--rose" data-whatsapp="Hola Monarca 🦋, busco un detalle de amor y amistad / aniversario.">
+              <span class="occasion__top">
+                <span class="occasion__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6Z"/><path d="M8.2 10.2a2 2 0 0 1 1.6-1.4"/></svg></span>
+                <span class="occasion__num" aria-hidden="true">02</span>
+              </span>
+              <h3 class="occasion__title">Amor y aniversarios</h3>
+              <p class="occasion__text">Rosas, joyas y cajas que lo dicen todo.</p>
+              <span class="occasion__cta">Pedir por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="occasion occasion--lavender" data-whatsapp="Hola Monarca 🦋, busco un detalle para grado o logro.">
+              <span class="occasion__top">
+                <span class="occasion__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.8c0 1.4 2.5 2.9 5.5 2.9s5.5-1.5 5.5-2.9V11"/><path d="M21.5 9v5.5"/></svg></span>
+                <span class="occasion__num" aria-hidden="true">03</span>
+              </span>
+              <h3 class="occasion__title">Grados y logros</h3>
+              <p class="occasion__text">Para celebrar cada meta alcanzada.</p>
+              <span class="occasion__cta">Pedir por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="occasion occasion--sage" data-whatsapp="Hola Monarca 🦋, quiero enviar un detalle de agradecimiento / pronta recuperación.">
+              <span class="occasion__top">
+                <span class="occasion__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c-2.9 0-4.8-2-4.8-4.9V4.8l2.4 1.6L12 4l2.4 2.4 2.4-1.6v3.3C16.8 11 14.9 13 12 13Z"/><path d="M12 18.2c-1.8-1.8-3.9-2.1-6-1.4 1 2 3.6 2.6 6 1.4ZM12 18.2c1.8-1.8 3.9-2.1 6-1.4-1 2-3.6 2.6-6 1.4Z"/></svg></span>
+                <span class="occasion__num" aria-hidden="true">04</span>
+              </span>
+              <h3 class="occasion__title">Gracias y recuperación</h3>
+              <p class="occasion__text">Un abrazo en forma de flores.</p>
+              <span class="occasion__cta">Pedir por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        </ul>
+        <p class="occasions__more">¿Celebras algo distinto? <a href="#" data-whatsapp="Hola Monarca 🦋, quiero un detalle para una ocasión especial.">Escríbenos y lo diseñamos contigo</a></p>
       </div>
     </section>
 
