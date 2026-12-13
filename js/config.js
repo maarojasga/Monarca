@@ -39,6 +39,8 @@ window.MONARCA = {
     { id: "pompon-lila",           nombre: "Pompón lila",             categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de pompón lila, envuelto.", foto: "img/productos/pompon-lila.webp" },
     { id: "pompon-bicolor-vino",   nombre: "Pompón bicolor vino",     categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de pompón bicolor vino y amarillo, envuelto.", foto: "img/productos/pompon-bicolor-vino.webp" },
     { id: "margarita-morada",      nombre: "Margarita morada",        categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de margaritas moradas, envuelto.", foto: "img/productos/margarita-morada.webp" },
+    { id: "clavel-bicolor",        nombre: "Clavel bicolor",          categoria: "ramos", precio: 15000, desde: true, unidad: "por ramo", descripcion: "Ramo de claveles bicolor amarillo y rosa, envuelto.", foto: "img/productos/clavel-bicolor.webp" },
+    { id: "clavel-rosado",         nombre: "Clavel rosado",           categoria: "ramos", precio: 15000, desde: true, unidad: "por ramo", descripcion: "Ramo de claveles rosados, envuelto.", foto: "img/productos/clavel-rosado.webp" },
     // Flores sueltas
     { id: "lirio",     nombre: "Lirio",     categoria: "flores", precio: 13000, precioMax: 17000, unidad: "por rama",   descripcion: "Lirio oriental rosado, por rama.", foto: "img/productos/lirio.webp" },
     { id: "girasol",   nombre: "Girasol",   categoria: "flores", precio: 12000, precioMax: 12000, unidad: "por unidad", descripcion: "Girasol grande, por unidad.", foto: "img/productos/girasol.webp" },
