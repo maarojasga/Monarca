@@ -19,6 +19,7 @@ window.MONARCA = {
 
   /* Catálogo
      - categoria: armados | ramos | flores
+     - desde: true muestra "Desde $precio" (precio mínimo, el final depende del ramo)
      - precio / precioMax: rango en pesos que ve el cliente (si es un solo valor, deja precioMax igual o quítalo).
        Pon precio: null para "Precio a consultar".
        Son los precios de la tienda + $5.000. Los costos y precios reales están en el sistema de gestión.
@@ -26,6 +27,11 @@ window.MONARCA = {
      - foto: ruta a la imagen (ej. "img/productos/lirio.webp"). Si se deja vacía se muestra una ilustración.
      Los envíos no están incluidos en ningún precio. */
   productos: [
+    // Ramos armados (precio "desde")
+    { id: "ramo-girasoles-azul",  nombre: "Ramo girasoles y margarita azul",  categoria: "armados", precio: 35000, desde: true, unidad: "por ramo", descripcion: "Tres girasoles con margarita azul y follaje.", foto: "img/productos/ramo-girasoles-y-margarita-azul.webp" },
+    { id: "ramo-margaritas-rosas", nombre: "Ramo margaritas, rosas y claveles", categoria: "armados", precio: 35000, desde: true, unidad: "por ramo", descripcion: "Margarita amarilla, rosas, clavel bicolor y solidago.", foto: "img/productos/ramo-margaritas-rosas-y-claveles.webp" },
+    { id: "ramo-girasoles-crisantemos", nombre: "Ramo girasoles y crisantemos", categoria: "armados", precio: 35000, desde: true, unidad: "por ramo", descripcion: "Girasoles, astromelia, clavel rosado y crisantemos lila y vino.", foto: "img/productos/ramo-girasoles-y-crisantemos.webp" },
+    { id: "ramo-lirio-gerbera",   nombre: "Ramo lirio y gerbera",             categoria: "armados", precio: 35000, desde: true, unidad: "por ramo", descripcion: "Lirio, gerbera, rosas, crisantemo, clavel morado, limonium y dracena.", foto: "img/productos/ramo-lirio-y-gerbera.webp" },
     // Ramos de una sola flor
     { id: "margarita-amarilla",    nombre: "Margarita amarilla",      categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de margaritas amarillas, envuelto.", foto: "img/productos/margarita-amarilla.webp" },
     { id: "crisantemo-blanco",     nombre: "Crisantemo spider blanco", categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de crisantemo spider blanco, envuelto.", foto: "img/productos/crisantemo-spider-blanco.webp" },

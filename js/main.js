@@ -42,7 +42,7 @@
   const catLabel = { armados: "Ramo armado", ramos: "Ramo de flor", flores: "Flor suelta", arreglos: "Arreglo", joyeria: "Joyería", chocolates: "Chocolates", combos: "Combo", peluches: "Peluche" };
   // Precio como rango ("$30.000 – $45.000") o valor único
   const max = (p) => (p.precioMax != null && p.precioMax > p.precio ? p.precioMax : p.precio);
-  const priceText = (p, qty = 1) => (max(p) > p.precio ? `${money(p.precio * qty)} – ${money(max(p) * qty)}` : money(p.precio * qty));
+  const priceText = (p, qty = 1) => p.desde ? `Desde ${money(p.precio * qty)}` : (max(p) > p.precio ? `${money(p.precio * qty)} – ${money(max(p) * qty)}` : money(p.precio * qty));
 
   /* ---------- WhatsApp ---------- */
   const waLink = (text) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -287,10 +287,11 @@
   function renderCart() {
     const ids = Object.keys(cart).filter(byId);
     const count = ids.reduce((n, id) => n + cart[id], 0);
-    let total = 0, totalMax = 0, hasAsk = false;
+    let total = 0, totalMax = 0, hasAsk = false, desde = false;
 
     $("#cart-items").innerHTML = ids.map((id) => {
       const p = byId(id);
+      if (p.desde) desde = true;
       if (p.precio != null) { total += p.precio * cart[id]; totalMax += max(p) * cart[id]; } else hasAsk = true;
       return `<li class="cart-item">
         <span class="cart-item__name">${p.nombre}</span>
@@ -302,7 +303,7 @@
     }).join("");
 
     $("#cart-empty").hidden = ids.length > 0;
-    $("#cart-total").textContent = (totalMax > total ? `${money(total)} – ${money(totalMax)}` : money(total)) + (hasAsk ? " +" : "");
+    $("#cart-total").textContent = desde ? `Desde ${money(total)}` + (hasAsk ? " +" : "") : (totalMax > total ? `${money(total)} – ${money(totalMax)}` : money(total)) + (hasAsk ? " +" : "");
     $$("[data-cart-count]").forEach((el) => (el.textContent = count));
     $("#cart-send").disabled = ids.length === 0;
   }
@@ -341,9 +342,10 @@
   $("#cart-send").addEventListener("click", () => {
     const ids = Object.keys(cart).filter(byId);
     if (!ids.length) return;
-    let total = 0, totalMax = 0;
+    let total = 0, totalMax = 0, desde = false;
     const lines = ids.map((id) => {
       const p = byId(id);
+      if (p.desde) desde = true;
       if (p.precio != null) { total += p.precio * cart[id]; totalMax += max(p) * cart[id]; }
       return `• ${cart[id]} x ${p.nombre}${p.precio != null ? ` (${priceText(p, cart[id])})` : " (precio a consultar)"}`;
     });
@@ -353,7 +355,7 @@
       "",
       ...lines,
       "",
-      `Total estimado: ${totalMax > total ? `${money(total)} – ${money(totalMax)}` : money(total)} (sin envío)`,
+      `Total estimado: ${desde ? `desde ${money(total)}` : totalMax > total ? `${money(total)} – ${money(totalMax)}` : money(total)} (sin envío)`,
       note ? `\nMensaje para la tarjeta: "${note}"` : "",
       "\n¿Me confirman disponibilidad y costo del domicilio? ¡Gracias!"
     ].join("\n");
