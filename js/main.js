@@ -39,7 +39,7 @@
       <path d="M44 64l6 4 6-4-6 8Z" fill="#c0506a"/></svg>`
   };
 
-  const catLabel = { armados: "Ramo armado", ramos: "Ramo de flor", flores: "Flor suelta", arreglos: "Arreglo", joyeria: "Joyería", chocolates: "Chocolates", combos: "Combo", peluches: "Peluche" };
+  const catLabel = { armados: "Ramo armado", ramos: "Ramo de flor", flores: "Flor suelta", arreglos: "Arreglo", joyeria: "Joyería", chocolates: "Chocolates", licores: "Licor", combos: "Combo", peluches: "Peluche" };
   // Precio como rango ("$30.000 – $45.000") o valor único
   const max = (p) => (p.precioMax != null && p.precioMax > p.precio ? p.precioMax : p.precio);
   const priceText = (p, qty = 1) => p.desde ? `Desde ${money(p.precio * qty)}` : (max(p) > p.precio ? `${money(p.precio * qty)} – ${money(max(p) * qty)}` : money(p.precio * qty));

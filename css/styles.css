@@ -262,6 +262,7 @@ button { font: inherit; cursor: pointer; }
 .card__media--arreglos { background: linear-gradient(135deg, var(--lavender-2), #cfd7ee); }
 .card__media--joyeria { background: radial-gradient(circle at 50% 40%, #2a2a2a, #121212); }
 .card__media--chocolates { background: linear-gradient(135deg, #6b4a37, #3a2519); }
+.card__media--licores { background: linear-gradient(135deg, #3a2742, #1f1d1b); }
 .card__media--combos { background: linear-gradient(135deg, #1f1d1b, #3b3226); }
 .card__media--peluches { background: linear-gradient(135deg, #fdf0e1, #f3d9bd); }
 .card__media .illus { width: 46%; height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.15)); }

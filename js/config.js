@@ -18,11 +18,11 @@ window.MONARCA = {
   mapa: "Carrera 16 # 182B-11, Usaquén, Bogotá, Colombia",
 
   /* Catálogo
-     - categoria: armados | ramos | flores
+     - categoria: armados | ramos | flores | arreglos | chocolates | licores
      - desde: true muestra "Desde $precio" (precio mínimo, el final depende del ramo)
      - precio / precioMax: rango en pesos que ve el cliente (si es un solo valor, deja precioMax igual o quítalo).
        Pon precio: null para "Precio a consultar".
-       Son los precios de la tienda + $5.000. Los costos y precios reales están en el sistema de gestión.
+       Son los precios de la tienda + $5.000 (chocolates y licores: + $3.000). Los costos y precios reales están en el sistema de gestión.
      - unidad: cómo se vende (por ramo, por rama…).
      - foto: ruta a la imagen (ej. "img/productos/lirio.webp"). Si se deja vacía se muestra una ilustración.
      Los envíos no están incluidos en ningún precio. */
@@ -44,6 +44,17 @@ window.MONARCA = {
     // Flores sueltas
     { id: "lirio",     nombre: "Lirio",     categoria: "flores", precio: 13000, precioMax: 17000, unidad: "por rama",   descripcion: "Lirio oriental rosado, por rama.", foto: "img/productos/lirio.webp" },
     { id: "girasol",   nombre: "Girasol",   categoria: "flores", precio: 12000, precioMax: 12000, unidad: "por unidad", descripcion: "Girasol grande, por unidad.", foto: "img/productos/girasol.webp" },
+    { id: "bolsita-petalos", nombre: "Bolsita de pétalos", categoria: "flores", precio: 8000, precioMax: 15000, unidad: "por bolsita", descripcion: "Pétalos de rosa para decorar o sorprender. El precio depende de la cantidad.", foto: "" },
+    // Arreglos
+    { id: "arreglo-24-rosas", nombre: "Arreglo de 24 rosas", categoria: "arreglos", precio: 65000, precioMax: 85000, unidad: "por arreglo", descripcion: "24 rosas rojas con gypsophila, envueltas en papel kraft.", foto: "img/productos/arreglo-24-rosas.webp" },
+    // Chocolates (para acompañar las flores)
+    { id: "ferrero-x3", nombre: "Ferrero Rocher x3", categoria: "chocolates", precio: 15000, precioMax: 15000, unidad: "por paquete", descripcion: "Paquete de 3 bombones Ferrero Rocher.", foto: "img/productos/ferrero-x3.webp" },
+    { id: "ferrero-x4", nombre: "Ferrero Rocher x4", categoria: "chocolates", precio: 19000, precioMax: 19000, unidad: "por caja", descripcion: "Caja de 4 bombones Ferrero Rocher.", foto: "img/productos/ferrero-x4.webp" },
+    { id: "ferrero-x8", nombre: "Ferrero Rocher x8", categoria: "chocolates", precio: 33000, precioMax: 33000, unidad: "por caja", descripcion: "Caja de 8 bombones Ferrero Rocher.", foto: "img/productos/ferrero-x8.webp" },
+    { id: "ferrero-corazon-x8", nombre: "Ferrero Rocher corazón x8", categoria: "chocolates", precio: 39000, precioMax: 39000, unidad: "por caja", descripcion: "Caja en forma de corazón con 8 bombones Ferrero Rocher.", foto: "img/productos/ferrero-corazon-x8.webp" },
+    // Licores (solo mayores de edad)
+    { id: "baileys", nombre: "Baileys Original", categoria: "licores", precio: 58000, precioMax: 58000, unidad: "por botella", descripcion: "Crema de whisky irlandesa. Venta solo a mayores de 18 años.", foto: "img/productos/baileys.webp" },
+    { id: "espumoso-jp-chenet", nombre: "Espumoso JP. Chenet rosé", categoria: "licores", precio: 33000, precioMax: 33000, unidad: "por botella", descripcion: "Vino espumoso rosé, botella pequeña. Venta solo a mayores de 18 años.", foto: "img/productos/espumoso-jp-chenet.webp" },
     // A la medida
     { id: "personalizado", nombre: "Diseño personalizado", categoria: "armados", precio: 25000, desde: true, unidad: "por ramo", descripcion: "Este es un ejemplo: cuéntanos tu idea, tu presupuesto y la ocasión, y lo armamos para ti.", foto: "img/productos/diseno-personalizado.webp" }
   ]
