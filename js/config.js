@@ -44,8 +44,8 @@ window.MONARCA = {
     { id: "clavel-rosado",         nombre: "Clavel rosado",           categoria: "ramos", precio: 17000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de claveles rosados, envuelto.", foto: "img/productos/clavel-rosado.webp" },
     // Flores sueltas
     { id: "lirio",     nombre: "Lirio",     categoria: "flores", precio: 13000, precioMax: 17000, unidad: "por rama",   descripcion: "Lirio oriental rosado, por rama.", foto: "img/productos/lirio.webp" },
-    { id: "girasol",   nombre: "Girasol",   categoria: "flores", precio: 11000, precioMax: 13000, unidad: "por unidad", descripcion: "Girasol grande, por unidad.", foto: "img/productos/girasol.webp" },
-    { id: "rosa-roja", nombre: "Rosa roja", categoria: "flores", precio: 8000,  precioMax: 8500,  unidad: "por unidad", descripcion: "Rosa roja, por unidad.", foto: "img/productos/rosa-roja.webp" },
+    { id: "girasol",   nombre: "Girasol",   categoria: "flores", precio: 12000, precioMax: 12000, unidad: "por unidad", descripcion: "Girasol grande, por unidad.", foto: "img/productos/girasol.webp" },
+    { id: "rosa-roja", nombre: "Rosa roja", categoria: "flores", precio: 5000,  precioMax: 5000,  unidad: "por unidad", descripcion: "Rosa roja, por unidad.", foto: "img/productos/rosa-roja.webp" },
     // A la medida
     { id: "personalizado", nombre: "Diseño personalizado", categoria: "armados", precio: null, unidad: "", descripcion: "Cuéntanos tu idea, tu presupuesto y la ocasión, y lo armamos para ti.", foto: "" }
   ]
