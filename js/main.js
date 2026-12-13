@@ -58,9 +58,9 @@
   $$("[data-info]").forEach((el) => {
     const key = el.dataset.info;
     if (key === "instagram") {
-      // Permite cortar el usuario después del primer guion bajo
+      // Permite cortar el usuario después de "@monarca" (o del primer guion bajo)
       el.textContent = "";
-      ("@" + cfg.instagram).split(/(?<=^@[^_]*_)/).forEach((part, i) => {
+      ("@" + cfg.instagram).split(cfg.instagram.includes("_") ? /(?<=^@[^_]*_)/ : /(?<=^@monarca)/i).forEach((part, i) => {
         if (i) el.appendChild(document.createElement("wbr"));
         el.appendChild(document.createTextNode(part));
       });
