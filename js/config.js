@@ -9,12 +9,16 @@ window.MONARCA = {
 
   telefono: "+57 319 245 8581",
   direccion: "Cra. 16 # 182B-11, Usaquén, Bogotá",
-  horario: "Martes a domingo · 9:00 a.m. – 8:00 p.m.",
+  horario: "Todos los días · 11:00 a.m. – 9:00 p.m.",
   // Horario para el aviso "Abierto ahora" (0 = domingo, 1 = lunes … 6 = sábado)
-  horas: { dias: [2, 3, 4, 5, 6, 0], abre: "09:00", cierra: "20:00" },
+  horas: { dias: [0, 1, 2, 3, 4, 5, 6], abre: "11:00", cierra: "21:00" },
   instagram: "monarcafloresydetalles",  // usuario sin @
 
-  // Texto que se busca en Google Maps para el mapa embebido
+  // Mapa: ficha de "Monarca - Flores y Detalles" en Google Maps (Compartir → Insertar un mapa → el src del iframe)
+  mapaEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248.50365846260053!2d-74.03743744541607!3d4.759833768002609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f85001fa3f87d%3A0x82706184a9ca7595!2sMonarca%20-%20Flores%20y%20Detalles!5e0!3m2!1ses-419!2sco!4v1797200790348!5m2!1ses-419!2sco",
+  // Punto exacto de la tienda para "Cómo llegar" (latitud,longitud)
+  ubicacion: "4.759834,-74.037437",
+  // Texto de respaldo si no hay mapaEmbed / ubicacion
   mapa: "Carrera 16 # 182B-11, Usaquén, Bogotá, Colombia",
 
   /* Catálogo
