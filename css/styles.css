@@ -255,9 +255,10 @@ button { font: inherit; cursor: pointer; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(20,20,20,.12); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
 
-.card__media { position: relative; aspect-ratio: 4 / 3.4; display: grid; place-items: center; overflow: hidden; }
+.card__media { position: relative; aspect-ratio: 4 / 4.4; display: grid; place-items: center; overflow: hidden; }
 .card__media img { width: 100%; height: 100%; object-fit: cover; }
 .card__media--ramos { background: linear-gradient(135deg, #fbe3ea, #f2c6d3); }
+.card__media--armados, .card__media--flores { background: linear-gradient(135deg, #fbe3ea, #f2c6d3); }
 .card__media--arreglos { background: linear-gradient(135deg, var(--lavender-2), #cfd7ee); }
 .card__media--joyeria { background: radial-gradient(circle at 50% 40%, #2a2a2a, #121212); }
 .card__media--chocolates { background: linear-gradient(135deg, #6b4a37, #3a2519); }
@@ -272,9 +273,13 @@ button { font: inherit; cursor: pointer; }
 .card__body { padding: 1.2rem 1.25rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
 .card__title { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin: 0 0 .3rem; line-height: 1.15; }
 .card__desc { color: var(--muted); font-size: .9rem; margin: 0 0 1.1rem; flex: 1; }
-.card__foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-.card__price { font-weight: 600; font-size: 1.05rem; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.card__price { font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
 .card__price--ask { font-size: .9rem; color: var(--muted); font-weight: 500; }
+.card__price small { display: block; font-size: .74rem; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+.ship-note { display: inline-flex; align-items: center; gap: .55rem; margin: 1rem auto 0; padding: .55rem 1rem; border-radius: 999px;
+  background: #fbeef2; color: #8a3550; font-size: .88rem; font-weight: 500; }
+.ship-note svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 .add-btn {
   background: var(--black); color: var(--gold-light); border: 0; border-radius: 999px;
   padding: .55rem 1rem; font-size: .85rem; font-weight: 600; transition: .2s; white-space: nowrap;

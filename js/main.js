@@ -39,7 +39,10 @@
       <path d="M44 64l6 4 6-4-6 8Z" fill="#c0506a"/></svg>`
   };
 
-  const catLabel = { ramos: "Ramo", arreglos: "Arreglo", joyeria: "Joyería", chocolates: "Chocolates", combos: "Combo", peluches: "Peluche" };
+  const catLabel = { armados: "Ramo armado", ramos: "Ramo de flor", flores: "Flor suelta", arreglos: "Arreglo", joyeria: "Joyería", chocolates: "Chocolates", combos: "Combo", peluches: "Peluche" };
+  // Precio como rango ("$30.000 – $45.000") o valor único
+  const max = (p) => (p.precioMax != null && p.precioMax > p.precio ? p.precioMax : p.precio);
+  const priceText = (p, qty = 1) => (max(p) > p.precio ? `${money(p.precio * qty)} – ${money(max(p) * qty)}` : money(p.precio * qty));
 
   /* ---------- WhatsApp ---------- */
   const waLink = (text) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -235,7 +238,7 @@
     grid.innerHTML = list.map((p, i) => `
       <article class="card" style="animation-delay:${i * 40}ms">
         <div class="card__media card__media--${p.categoria}">
-          ${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : illus[p.categoria] || ""}
+          ${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : illus[p.categoria] || illus.ramos || ""}
           <span class="card__tag">${catLabel[p.categoria] || ""}</span>
         </div>
         <div class="card__body">
@@ -243,7 +246,7 @@
           <p class="card__desc">${p.descripcion}</p>
           <div class="card__foot">
             ${p.precio != null
-              ? `<span class="card__price">${money(p.precio)}</span>`
+              ? `<span class="card__price">${priceText(p)}${p.unidad ? `<small>${p.unidad}</small>` : ""}</span>`
               : `<span class="card__price card__price--ask">Precio a consultar</span>`}
             <button class="add-btn" data-add="${p.id}">Agregar</button>
           </div>
@@ -284,22 +287,22 @@
   function renderCart() {
     const ids = Object.keys(cart).filter(byId);
     const count = ids.reduce((n, id) => n + cart[id], 0);
-    let total = 0, hasAsk = false;
+    let total = 0, totalMax = 0, hasAsk = false;
 
     $("#cart-items").innerHTML = ids.map((id) => {
       const p = byId(id);
-      if (p.precio != null) total += p.precio * cart[id]; else hasAsk = true;
+      if (p.precio != null) { total += p.precio * cart[id]; totalMax += max(p) * cart[id]; } else hasAsk = true;
       return `<li class="cart-item">
         <span class="cart-item__name">${p.nombre}</span>
         <span class="cart-item__qty">
           <button data-dec="${id}" aria-label="Quitar uno">−</button>${cart[id]}<button data-inc="${id}" aria-label="Agregar uno">+</button>
         </span>
-        <span class="cart-item__price">${p.precio != null ? money(p.precio * cart[id]) : "Precio a consultar"}</span>
+        <span class="cart-item__price">${p.precio != null ? priceText(p, cart[id]) : "Precio a consultar"}</span>
       </li>`;
     }).join("");
 
     $("#cart-empty").hidden = ids.length > 0;
-    $("#cart-total").textContent = money(total) + (hasAsk ? " +" : "");
+    $("#cart-total").textContent = (totalMax > total ? `${money(total)} – ${money(totalMax)}` : money(total)) + (hasAsk ? " +" : "");
     $$("[data-cart-count]").forEach((el) => (el.textContent = count));
     $("#cart-send").disabled = ids.length === 0;
   }
@@ -338,11 +341,11 @@
   $("#cart-send").addEventListener("click", () => {
     const ids = Object.keys(cart).filter(byId);
     if (!ids.length) return;
-    let total = 0;
+    let total = 0, totalMax = 0;
     const lines = ids.map((id) => {
       const p = byId(id);
-      if (p.precio != null) total += p.precio * cart[id];
-      return `• ${cart[id]} x ${p.nombre}${p.precio != null ? ` (${money(p.precio * cart[id])})` : " (precio a consultar)"}`;
+      if (p.precio != null) { total += p.precio * cart[id]; totalMax += max(p) * cart[id]; }
+      return `• ${cart[id]} x ${p.nombre}${p.precio != null ? ` (${priceText(p, cart[id])})` : " (precio a consultar)"}`;
     });
     const note = $("#cart-note").value.trim();
     const msg = [
@@ -350,7 +353,7 @@
       "",
       ...lines,
       "",
-      `Total estimado: ${money(total)}`,
+      `Total estimado: ${totalMax > total ? `${money(total)} – ${money(totalMax)}` : money(total)} (sin envío)`,
       note ? `\nMensaje para la tarjeta: "${note}"` : "",
       "\n¿Me confirman disponibilidad y costo del domicilio? ¡Gracias!"
     ].join("\n");

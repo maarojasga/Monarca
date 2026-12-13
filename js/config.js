@@ -19,26 +19,34 @@ window.MONARCA = {
   mapa: "Carrera 16 # 182B-12, Usaquén, Bogotá, Colombia",
 
   /* Catálogo
-     - categoria: ramos | arreglos | joyeria | chocolates | combos | peluches
-     - precio: en pesos (número). Pon null para "Precio a consultar".
-     - foto: ruta a la imagen (ej. "img/productos/ramo-rosas.jpg").
-             Si se deja vacío se muestra una ilustración. */
+     - categoria: armados | ramos | flores
+     - precio / precioMax: rango en pesos que ve el cliente (si es un solo valor, deja precioMax igual o quítalo).
+       Pon precio: null para "Precio a consultar".
+       Son los precios de la tienda + $5.000. Los costos y precios reales están en el sistema de gestión.
+     - unidad: cómo se vende (por ramo, por rama…).
+     - foto: ruta a la imagen (ej. "img/productos/lirio.webp"). Si se deja vacía se muestra una ilustración.
+     Los envíos no están incluidos en ningún precio. */
   productos: [
-    { id: "ramo-mixto",     nombre: "Ramo primavera",             categoria: "ramos",      precio: 75000,  descripcion: "Mezcla de flores de temporada en tonos suaves.", foto: "" },
-    { id: "ramo-rosas-12",  nombre: "Ramo de 12 rosas",          categoria: "ramos",      precio: 85000,  descripcion: "Rosas rojas frescas con follaje y papel coreano.", foto: "" },
-    { id: "ramo-girasoles", nombre: "Ramo de girasoles",          categoria: "ramos",      precio: 70000,  descripcion: "Girasoles radiantes para alegrar el día.", foto: "" },
-    { id: "arreglo-caja",   nombre: "Caja de rosas",              categoria: "arreglos",   precio: 110000, descripcion: "Rosas en caja negra con detalles dorados.", foto: "" },
-    { id: "arreglo-base",   nombre: "Arreglo en base",            categoria: "arreglos",   precio: 95000,  descripcion: "Arreglo floral en base de cerámica, ideal para mesa.", foto: "" },
-    { id: "joya-collar",    nombre: "Collar con dije",            categoria: "joyeria",    precio: 65000,  descripcion: "Collar delicado con dije, en estuche de regalo.", foto: "" },
-    { id: "joya-aretes",    nombre: "Aretes",                     categoria: "joyeria",    precio: 45000,  descripcion: "Aretes elegantes para el día a día o una ocasión especial.", foto: "" },
-    { id: "joya-pulsera",   nombre: "Pulsera",                    categoria: "joyeria",    precio: 50000,  descripcion: "Pulsera fina con detalles, lista para regalar.", foto: "" },
-    { id: "combo-joya",     nombre: "Rosas + joya",               categoria: "combos",     precio: 140000, descripcion: "Caja de rosas con una pieza de joyería a tu elección.", foto: "" },
-    { id: "choco-caja-12",  nombre: "Caja de 12 bombones",        categoria: "chocolates", precio: 45000,  descripcion: "Bombones artesanales con rellenos surtidos.", foto: "" },
-    { id: "choco-fresas",   nombre: "Fresas con chocolate",       categoria: "chocolates", precio: 38000,  descripcion: "Fresas frescas bañadas en chocolate (12 und).", foto: "" },
-    { id: "combo-amor",     nombre: "Combo Monarca",              categoria: "combos",     precio: 150000, descripcion: "Rosas + caja de bombones + globo + tarjeta.", foto: "" },
-    { id: "combo-desayuno", nombre: "Desayuno sorpresa",          categoria: "combos",     precio: 120000, descripcion: "Desayuno completo con flores y chocolates.", foto: "" },
-    { id: "peluche-oso",    nombre: "Oso de peluche",             categoria: "peluches",   precio: 40000,  descripcion: "Peluche suave, perfecto para acompañar tu detalle.", foto: "" },
-    { id: "peluche-combo",  nombre: "Peluche + mini ramo",        categoria: "peluches",   precio: 80000,  descripcion: "Peluche con un mini ramo de flores.", foto: "" },
-    { id: "personalizado",  nombre: "Diseño personalizado",       categoria: "arreglos",   precio: null,   descripcion: "Cuéntanos tu idea y la hacemos realidad.", foto: "" }
+    // Ramos armados
+    { id: "ramo-lirio-gerbera",  nombre: "Ramo lirio y gerbera",         categoria: "armados", precio: 30000, precioMax: 45000, unidad: "por ramo", descripcion: "Lirio, gerbera, rosas, crisantemo, clavel morado y dracena.", foto: "img/productos/ramo-lirio-y-gerbera.webp" },
+    { id: "ramo-girasol-mixto",  nombre: "Ramo girasol mixto",           categoria: "armados", precio: 30000, precioMax: 45000, unidad: "por ramo", descripcion: "Dos girasoles con astromelia, clavel y crisantemo lila.", foto: "img/productos/ramo-girasol-mixto.webp" },
+    { id: "ramo-girasoles-azul", nombre: "Ramo girasoles y pompón azul", categoria: "armados", precio: 30000, precioMax: 45000, unidad: "por ramo", descripcion: "Tres girasoles con pompón azul y follaje.", foto: "img/productos/ramo-girasoles-y-pompon-azul.webp" },
+    { id: "ramo-margaritas",     nombre: "Ramo margaritas y rosas",      categoria: "armados", precio: 30000, precioMax: 45000, unidad: "por ramo", descripcion: "Margarita amarilla, clavel bicolor, rosas y solidago.", foto: "img/productos/ramo-margaritas-y-rosas.webp" },
+    // Ramos de una sola flor
+    { id: "pompon-boton-amarillo", nombre: "Pompón botón amarillo",   categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de pompón botón amarillo, envuelto.", foto: "img/productos/pompon-boton-amarillo.webp" },
+    { id: "margarita-amarilla",    nombre: "Margarita amarilla",      categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de margaritas amarillas, envuelto.", foto: "img/productos/margarita-amarilla.webp" },
+    { id: "crisantemo-blanco",     nombre: "Crisantemo spider blanco", categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de crisantemo spider blanco, envuelto.", foto: "img/productos/crisantemo-spider-blanco.webp" },
+    { id: "crisantemo-rosa",       nombre: "Crisantemo rosa pálido",  categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de crisantemo rosa pálido, envuelto.", foto: "img/productos/crisantemo-rosa-palido.webp" },
+    { id: "pompon-lila",           nombre: "Pompón lila",             categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de pompón lila, envuelto.", foto: "img/productos/pompon-lila.webp" },
+    { id: "pompon-bicolor-vino",   nombre: "Pompón bicolor vino",     categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de pompón bicolor vino y amarillo, envuelto.", foto: "img/productos/pompon-bicolor-vino.webp" },
+    { id: "margarita-morada",      nombre: "Margarita morada",        categoria: "ramos", precio: 20000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de margaritas moradas, envuelto.", foto: "img/productos/margarita-morada.webp" },
+    { id: "clavel-bicolor",        nombre: "Clavel bicolor",          categoria: "ramos", precio: 17000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de claveles bicolor, envuelto.", foto: "img/productos/clavel-bicolor.webp" },
+    { id: "clavel-rosado",         nombre: "Clavel rosado",           categoria: "ramos", precio: 17000, precioMax: 20000, unidad: "por ramo", descripcion: "Ramo de claveles rosados, envuelto.", foto: "img/productos/clavel-rosado.webp" },
+    // Flores sueltas
+    { id: "lirio",     nombre: "Lirio",     categoria: "flores", precio: 13000, precioMax: 17000, unidad: "por rama",   descripcion: "Lirio oriental rosado, por rama.", foto: "img/productos/lirio.webp" },
+    { id: "girasol",   nombre: "Girasol",   categoria: "flores", precio: 11000, precioMax: 13000, unidad: "por unidad", descripcion: "Girasol grande, por unidad.", foto: "img/productos/girasol.webp" },
+    { id: "rosa-roja", nombre: "Rosa roja", categoria: "flores", precio: 8000,  precioMax: 8500,  unidad: "por unidad", descripcion: "Rosa roja, por unidad.", foto: "img/productos/rosa-roja.webp" },
+    // A la medida
+    { id: "personalizado", nombre: "Diseño personalizado", categoria: "armados", precio: null, unidad: "", descripcion: "Cuéntanos tu idea, tu presupuesto y la ocasión, y lo armamos para ti.", foto: "" }
   ]
 };
