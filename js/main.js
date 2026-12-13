@@ -84,7 +84,7 @@
 
   // Cómo llegar (Google Maps)
   $$("[data-directions]").forEach((el) => {
-    el.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(cfg.mapa);
+    el.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(cfg.ubicacion || cfg.mapa);
   });
 
   // Abierto / cerrado según la hora de Bogotá
@@ -117,7 +117,7 @@
     box.hidden = false;
   })();
   const map = $("[data-map]");
-  if (map) map.src = "https://www.google.com/maps?q=" + encodeURIComponent(cfg.mapa) + "&output=embed";
+  if (map) map.src = cfg.mapaEmbed || "https://www.google.com/maps?q=" + encodeURIComponent(cfg.mapa) + "&output=embed";
   $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Portada: jardín de noche ---------- */
