@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Quita la clase "sin-tienda" para volver a mostrar el catálogo y el carrito -->
-<html lang="es" class="sin-tienda">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 
@@ -114,17 +114,15 @@
         <header class="section__head">
           <p class="eyebrow eyebrow--dark">Nuestro catálogo</p>
           <h2 class="section__title">Elige tu detalle</h2>
-          <p class="section__text">Agrega lo que te guste a tu pedido y envíanoslo por WhatsApp. Te confirmamos disponibilidad y entrega.</p>
+          <p class="section__text">Agrega lo que te guste a tu pedido y envíanoslo por WhatsApp. Te confirmamos disponibilidad, el precio final según el tamaño y la entrega.</p>
+          <p class="ship-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Los precios no incluyen el envío. El domicilio se cotiza aparte según la dirección.</p>
         </header>
 
         <div class="filters" role="tablist" aria-label="Filtrar productos">
           <button class="chip is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
-          <button class="chip" data-filter="ramos" role="tab" aria-selected="false">Ramos</button>
-          <button class="chip" data-filter="arreglos" role="tab" aria-selected="false">Arreglos</button>
-          <button class="chip" data-filter="joyeria" role="tab" aria-selected="false">Joyería</button>
-          <button class="chip" data-filter="chocolates" role="tab" aria-selected="false">Chocolates</button>
-          <button class="chip" data-filter="combos" role="tab" aria-selected="false">Combos</button>
-          <button class="chip" data-filter="peluches" role="tab" aria-selected="false">Peluches</button>
+          <button class="chip" data-filter="armados" role="tab" aria-selected="false">Ramos armados</button>
+          <button class="chip" data-filter="ramos" role="tab" aria-selected="false">Ramos de una flor</button>
+          <button class="chip" data-filter="flores" role="tab" aria-selected="false">Flores sueltas</button>
         </div>
 
         <div class="grid" id="product-grid" aria-live="polite"></div>
@@ -324,13 +322,13 @@
       </label>
       <div class="drawer__total"><span>Total estimado</span><strong id="cart-total">$0</strong></div>
       <button class="btn btn--gold btn--block" id="cart-send">Enviar pedido por WhatsApp</button>
-      <p class="drawer__hint">El costo del domicilio se confirma por WhatsApp.</p>
+      <p class="drawer__hint">El envío no está incluido: el costo del domicilio se confirma por WhatsApp.</p>
     </div>
   </aside>
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
